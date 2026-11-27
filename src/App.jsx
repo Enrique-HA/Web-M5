@@ -78,56 +78,94 @@ export default function App() {
     );
   }
 
-  return (
-    <>
-      <header className="border-b border-zinc-200 bg-white">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
+  
+return (
+  <div className="min-h-screen bg-white">
 
-          <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-zinc-900 text-white">
-              <span className="text-xl">▶</span>
-            </div>
+    <header className="border-b border-zinc-200 bg-white">
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
 
-            <span className="text-xl font-bold tracking-tight text-zinc-900">
-              Busca-Serie
-            </span>
+        <div className="flex items-center gap-3">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-zinc-900 text-white">
+            <span className="text-xl">▶</span>
           </div>
-          <SelectorVista vista={vista} onCambiarVista={setVista} totalFavoritas={favoritas.length}/>
-          </div>
-      </header>
 
-       <section className="mx-auto max-w-7xl px-6 py-12">
-        <h1 className="text-4xl font-bold tracking-tight text-zinc-900">
-          Encuentra tu próxima serie favorita.
+          <span className="text-xl font-bold tracking-tight text-zinc-900">
+            Busca-Serie
+          </span>
+        </div>
+
+        <SelectorVista
+          vista={vista}
+          onCambiarVista={setVista}
+          totalFavoritas={favoritas.length}
+        />
+
+      </div>
+    </header>
+
+    <section className="bg-zinc-50 px-6 py-20 sm:py-24">
+
+      <div className="mx-auto max-w-4xl text-center">
+
+        <span className="inline-block rounded-full border border-zinc-200 bg-white px-4 py-2 text-xs font-semibold tracking-widest text-zinc-500">
+          DESCUBRE TU PRÓXIMA SERIE
+        </span>
+
+        <h1 className="mt-7 text-4xl font-bold tracking-tight text-zinc-900 sm:text-5xl md:text-6xl">
+          Historias que merecen
+          <span className="block text-zinc-400">
+            ser vistas.
+          </span>
         </h1>
 
-        <p className="mt-3 text-zinc-500">
-          Explora, descubre y guarda las series que más te gustan.
+        <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-zinc-500 sm:text-lg">
+          Explora miles de series, encuentra tus favoritas
+          y descubre nuevas historias que te engancharán.
         </p>
 
-        <div className="mt-8">
+        <div className="mt-10">
           <Buscador onBuscar={buscar} />
         </div>
-      </section>
 
-      <main>
-
-        {origen.length > 0 && (
-          <Filtros
-            generos={generos}
-            genero={generoActivo}
-            onCambiarGenero={setGenero}
-          />
-        )}
-
-        {contenido}
-      </main>
-
-      <footer>
-        <p>
-          Datos de <a href="https://www.tvmaze.com/">TVmaze</a>
+        <p className="mt-5 text-xs text-zinc-400">
+          Encuentra tu próxima serie favorita con Busca-Serie.
         </p>
-      </footer>
-    </>
-  );
+
+      </div>
+    </section>
+
+    {/* CONTENIDO PRINCIPAL */}
+    <main className="mx-auto max-w-7xl px-6 py-12">
+
+      {origen.length > 0 && (
+        <Filtros
+          generos={generos}
+          genero={generoActivo}
+          onCambiarGenero={setGenero}
+        />
+      )}
+
+      {contenido}
+
+    </main>
+
+    {/* FOOTER */}
+    <footer className="border-t border-zinc-200 px-6 py-8 text-center">
+      <p className="text-sm text-zinc-500">
+        Busca-Serie · Datos proporcionados por{" "}
+        <a
+          href="https://www.tvmaze.com/"
+          target="_blank"
+          rel="noreferrer"
+          className="font-medium text-zinc-900 underline underline-offset-4"
+        >
+          TVMaze
+        </a>
+      </p>
+    </footer>
+
+  </div>
+);
+
 }
