@@ -80,16 +80,37 @@ export default function App() {
 
   return (
     <>
-      <header>
-        <div>
-          <h1>Busca-Serie</h1>
-          <p>Encuentra tu serie favorita</p>
-          <Buscador onBuscar={buscar} />
-        </div>
+      <header className="border-b border-zinc-200 bg-white">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
+
+          <div className="flex items-center gap-3">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-zinc-900 text-white">
+              <span className="text-xl">▶</span>
+            </div>
+
+            <span className="text-xl font-bold tracking-tight text-zinc-900">
+              Busca-Serie
+            </span>
+          </div>
+          <SelectorVista vista={vista} onCambiarVista={setVista} totalFavoritas={favoritas.length}/>
+          </div>
       </header>
 
+       <section className="mx-auto max-w-7xl px-6 py-12">
+        <h1 className="text-4xl font-bold tracking-tight text-zinc-900">
+          Encuentra tu próxima serie favorita.
+        </h1>
+
+        <p className="mt-3 text-zinc-500">
+          Explora, descubre y guarda las series que más te gustan.
+        </p>
+
+        <div className="mt-8">
+          <Buscador onBuscar={buscar} />
+        </div>
+      </section>
+
       <main>
-        <SelectorVista vista={vista} onCambiarVista={setVista} totalFavoritas={favoritas.length} />
 
         {origen.length > 0 && (
           <Filtros
