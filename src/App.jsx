@@ -1,14 +1,19 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import Buscador from "./componentes/Buscador.jsx";
 import SelectorVista from "./componentes/SelectorVista.jsx";
 import Filtros from "./componentes/Filtros.jsx";
 import ListaSeries from "./componentes/ListaSeries.jsx";
 import Cargando from "./componentes/Cargando.jsx";
 import Mensaje from "./componentes/Mensaje.jsx";
+import SelectorTema from "./componentes/SelectorTema.jsx";
 import { useFetch } from "./hooks/useFetch.jsx";
 import { useLocalStorage } from "./hooks/useLocalStorage.jsx";
 import { obtenerSeries } from "./utils/api.js";
 import { contarGeneros, filtrarPorGenero} from "./utils/series.js";
+
+function temaDelSistema() {
+  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "oscuro" : "claro";
+}
 
 export default function App() {
 
@@ -16,6 +21,16 @@ export default function App() {
   const [vista, setVista] = useState("busqueda");
   const [genero, setGenero] = useState(""); 
   const [favoritas, setFavoritas] = useLocalStorage("busca-serie:favoritas", []);
+  const [tema, setTema] = useLocalStorage("busca-serie:tema", temaDelSistema());
+
+  // La clase "dark" en <html> activa todas las variantes dark:
+  useEffect(() => {
+    document.documentElement.classList.toggle("dark", tema === "oscuro");
+  }, [tema]);
+
+  function alternarTema() {
+    setTema((actual) => (actual === "oscuro" ? "claro" : "oscuro"));
+  }
 
 
   const { datos, cargando, error, reintentar } = useFetch(obtenerSeries, consulta);
@@ -59,9 +74,6 @@ export default function App() {
     contenido = (
       <Mensaje tipo="error" titulo="No se pudieron cargar las series">
         <p>Comprueba tu conexión e inténtalo de nuevo. ({error.message})</p>
-        <button type="button" onClick={reintentar}>
-          Reintentar
-        </button>
       </Mensaje>
     );
   } else if (consulta === "") {
@@ -78,94 +90,99 @@ export default function App() {
     );
   }
 
-  
-return (
-  <div className="min-h-screen bg-white">
 
-    <header className="border-b border-zinc-200 bg-white">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
+  return (
+    <div className="min-h-screen">
 
-        <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-zinc-900 text-white">
-            <span className="text-xl">▶</span>
+      <header className="border-b border-linea bg-crema/90 backdrop-blur sm:sticky sm:top-0 sm:z-10 dark:border-linea-noche dark:bg-noche/90">
+        <div className="mx-auto flex max-w-7xl flex-col gap-3 px-gutter py-4 sm:flex-row sm:items-center sm:justify-between">
+
+          <div className="flex items-center gap-3">
+            <div className="flex size-10 items-center justify-center rounded-control bg-marca text-white">
+              <span className="text-xl">▶</span>
+            </div>
+
+            <span className="font-display text-2xl font-bold tracking-tight text-tinta dark:text-crema">
+              Busca-Serie
+            </span>
           </div>
 
-          <span className="text-xl font-bold tracking-tight text-zinc-900">
-            Busca-Serie
-          </span>
+          <div className="flex items-center gap-2">
+            <SelectorVista
+              vista={vista}
+              onCambiarVista={setVista}
+              totalFavoritas={favoritas.length}
+            />
+
+            <SelectorTema tema={tema} onAlternar={alternarTema} />
+          </div>
+
         </div>
+      </header>
 
-        <SelectorVista
-          vista={vista}
-          onCambiarVista={setVista}
-          totalFavoritas={favoritas.length}
-        />
+      <section className="bg-linear-to-b from-marca/10 to-transparent px-gutter py-14 md:py-20 dark:from-marca/30">
 
-      </div>
-    </header>
+        <div className="mx-auto max-w-4xl text-center motion-safe:animate-entrada">
 
-    <section className="bg-zinc-50 px-6 py-20 sm:py-24">
-
-      <div className="mx-auto max-w-4xl text-center">
-
-        <span className="inline-block rounded-full border border-zinc-200 bg-white px-4 py-2 text-xs font-semibold tracking-widest text-zinc-500">
-          DESCUBRE TU PRÓXIMA SERIE
-        </span>
-
-        <h1 className="mt-7 text-4xl font-bold tracking-tight text-zinc-900 sm:text-5xl md:text-6xl">
-          Historias que merecen
-          <span className="block text-zinc-400">
-            ser vistas.
+          <span className="inline-block rounded-full border border-linea bg-papel px-4 py-2 text-xs font-semibold tracking-wide text-marca dark:border-linea-noche dark:bg-cine dark:text-marca-claro">
+            DESCUBRE TU PRÓXIMA SERIE
           </span>
-        </h1>
 
-        <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-zinc-500 sm:text-lg">
-          Explora miles de series, encuentra tus favoritas
-          y descubre nuevas historias que te engancharán.
-        </p>
+          <h1 className="mt-7 font-display text-4xl font-bold tracking-tight text-tinta sm:text-5xl md:text-6xl dark:text-crema">
+            Historias que merecen
+            <span className="block italic text-marca dark:text-marca-claro">
+              ser vistas.
+            </span>
+          </h1>
 
-        <div className="mt-10">
-          <Buscador onBuscar={buscar} />
+          <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-tinta-suave sm:text-lg dark:text-niebla">
+            Explora miles de series, encuentra tus favoritas
+            y descubre nuevas historias que te engancharán.
+          </p>
+
+          <div className="mt-10">
+            <Buscador onBuscar={buscar} />
+          </div>
+
+          <p className="mt-5 text-sm text-tinta-suave dark:text-niebla">
+            Encuentra tu próxima serie favorita con Busca-Serie.
+          </p>
+
         </div>
+      </section>
 
-        <p className="mt-5 text-xs text-zinc-400">
-          Encuentra tu próxima serie favorita con Busca-Serie.
+      {/* CONTENIDO PRINCIPAL */}
+      <main className="mx-auto max-w-7xl px-gutter py-seccion">
+
+        {origen.length > 0 && (
+          <Filtros
+            generos={generos}
+            genero={generoActivo}
+            onCambiarGenero={setGenero}
+          />
+        )}
+
+        {contenido}
+
+      </main>
+
+
+      {/* FOOTER */}
+      <footer className="border-t border-linea px-gutter py-8 text-center dark:border-linea-noche">
+        <p className="text-sm text-tinta-suave dark:text-niebla">
+          Busca-Serie · Datos proporcionados por{" "}
+          <a
+            href="https://www.tvmaze.com/"
+            target="_blank"
+            rel="noreferrer"
+            className="rounded font-medium text-tinta underline outline-hidden focus-visible:ring-2 focus-visible:ring-tinta dark:text-crema dark:focus-visible:ring-crema"
+          >
+            TVMaze
+          </a>
         </p>
+      </footer>
 
-      </div>
-    </section>
-
-    {/* CONTENIDO PRINCIPAL */}
-    <main className="mx-auto max-w-7xl px-6 py-12">
-
-      {origen.length > 0 && (
-        <Filtros
-          generos={generos}
-          genero={generoActivo}
-          onCambiarGenero={setGenero}
-        />
-      )}
-
-      {contenido}
-
-    </main>
-
-    {/* FOOTER */}
-    <footer className="border-t border-zinc-200 px-6 py-8 text-center">
-      <p className="text-sm text-zinc-500">
-        Busca-Serie · Datos proporcionados por{" "}
-        <a
-          href="https://www.tvmaze.com/"
-          target="_blank"
-          rel="noreferrer"
-          className="font-medium text-zinc-900 underline underline-offset-4"
-        >
-          TVMaze
-        </a>
-      </p>
-    </footer>
-
-  </div>
-);
+    </div>
+  );
 
 }

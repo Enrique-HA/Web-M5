@@ -13,15 +13,17 @@ export default function Buscador({onBuscar}) {
   return (
     <form onSubmit={manejarEnvio} role="search" className="mx-auto w-full max-w-2xl">
       <label className="sr-only">Nombre de la serie</label>
-      <div className="flex items-center gap-2 rounded-2xl border border-zinc-200 bg-white p-2 shadow-sm transition-all focus-within:border-zinc-400 focus-within:ring-4 focus-within:ring-zinc-100">
+      <div className="flex items-center gap-2 rounded-tarjeta border border-tinta-suave bg-papel p-2 shadow-tarjeta transition focus-within:ring-2 focus-within:ring-marca dark:border-niebla dark:bg-cine dark:focus-within:ring-marca-claro">
         <input
           type="search"
           value={texto}
           onChange={(e) => setTexto(e.target.value)}
           placeholder="Breaking Bad, The Wire, Dark…"
-          className="min-w-0 flex-1 bg-transparent px-2 py-3 text-sm text-zinc-900 outline-none placeholder:text-zinc-400"
+          className="min-w-0 flex-1 bg-transparent px-2 py-3 text-base text-tinta outline-hidden placeholder:text-tinta-suave dark:text-crema dark:placeholder:text-niebla"
         />
-        <button type="submit" disabled={sinTexto} className="rounded-xl bg-zinc-900 px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-zinc-700 disabled:cursor-not-allowed disabled:opacity-40">Buscar</button>
+        <button type="submit" disabled={sinTexto} className="cursor-pointer rounded-control bg-marca px-6 py-3 text-sm font-semibold text-white transition-colors outline-hidden hover:bg-marca-oscuro focus-visible:ring-2 focus-visible:ring-tinta disabled:cursor-not-allowed disabled:opacity-50 dark:focus-visible:ring-crema">
+          Buscar
+        </button>
       </div>
     </form>
   );

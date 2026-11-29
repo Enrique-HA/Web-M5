@@ -11,32 +11,32 @@ export default function ListaSeries({
   );
 
   return (
-    <section className="mt-10">
+    <section>
 
-      {/* ENCABEZADO */}
-      <div className="mb-6 flex items-center justify-between">
+    
+      <div className="mb-6 flex items-center justify-between gap-4">
 
         <div>
-          <h2 className="text-2xl font-bold tracking-tight text-zinc-900">
+          <h2 className="font-display text-3xl font-bold tracking-tight text-tinta dark:text-crema">
             Descubre series
           </h2>
 
-          <p className="mt-1 text-sm text-zinc-500">
+          <p className="mt-1 text-sm text-tinta-suave dark:text-niebla">
             Encuentra historias que te enganchen.
           </p>
         </div>
 
-        <span className="rounded-full bg-zinc-100 px-3 py-1.5 text-sm font-medium text-zinc-600">
+        <span className="shrink-0 rounded-full border border-linea bg-papel px-3 py-1.5 text-sm font-medium text-tinta-suave dark:border-linea-noche dark:bg-cine dark:text-niebla">
           {series.length} {series.length === 1 ? "serie" : "series"}
         </span>
 
       </div>
 
-      {/* CUADRÍCULA DE SERIES */}
-      <ul className="grid list-none grid-cols-1 gap-6 p-0 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+  
+      <ul className="grid grid-cols-1 gap-gutter sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
 
         {series.map((serie) => (
-          <li key={serie.id} className="min-w-0">
+          <li key={serie.id} className="motion-safe:animate-entrada">
 
             <TarjetaSerie
               serie={serie}
