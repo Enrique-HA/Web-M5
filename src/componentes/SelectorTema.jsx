@@ -5,8 +5,7 @@ export default function SelectorTema({ tema, onAlternar }) {
     <button
       type="button"
       onClick={onAlternar}
-      aria-label={esOscuro ? "Cambiar a modo claro" : "Cambiar a modo oscuro"}
-      className="flex size-11 cursor-pointer items-center justify-center rounded-full border border-linea text-xl text-tinta transition-colors outline-hidden hover:bg-papel focus-visible:ring-2 focus-visible:ring-tinta dark:border-linea-noche dark:text-crema dark:hover:bg-cine dark:focus-visible:ring-crema"
+      className="size-11 items-center justify-center rounded-full border border-linea text-xl text-tinta transition-colors hover:bg-papel dark:border-linea-noche dark:text-crema dark:hover:bg-cine"
     >
       <span aria-hidden="true">{esOscuro ? "☀" : "☾"}</span>
     </button>

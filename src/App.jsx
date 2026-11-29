@@ -23,17 +23,14 @@ export default function App() {
   const [favoritas, setFavoritas] = useLocalStorage("busca-serie:favoritas", []);
   const [tema, setTema] = useLocalStorage("busca-serie:tema", temaDelSistema());
 
-  // La clase "dark" en <html> activa todas las variantes dark:
-  useEffect(() => {
-    document.documentElement.classList.toggle("dark", tema === "oscuro");
-  }, [tema]);
+  useEffect(() => {document.documentElement.classList.toggle("dark", tema === "oscuro");}, [tema]);
 
   function alternarTema() {
     setTema((actual) => (actual === "oscuro" ? "claro" : "oscuro"));
   }
 
 
-  const { datos, cargando, error, reintentar } = useFetch(obtenerSeries, consulta);
+  const { datos, cargando, error} = useFetch(obtenerSeries, consulta);
 
   const enBusqueda = vista === "busqueda";
   const origen = enBusqueda ? (datos ?? []) : favoritas;
@@ -59,9 +56,7 @@ export default function App() {
 
   let contenido;
   if (origen.length > 0) {
-    contenido = (
-      <ListaSeries series={visibles} favoritas={favoritas} onAlternarFavorita={alternarFavorita} />
-    );
+    contenido = (<ListaSeries series={visibles} favoritas={favoritas} onAlternarFavorita={alternarFavorita} />);
   } else if (!enBusqueda) {
     contenido = (
       <Mensaje titulo="Tu lista está vacía">
@@ -108,12 +103,7 @@ export default function App() {
           </div>
 
           <div className="flex items-center gap-2">
-            <SelectorVista
-              vista={vista}
-              onCambiarVista={setVista}
-              totalFavoritas={favoritas.length}
-            />
-
+            <SelectorVista vista={vista} onCambiarVista={setVista} totalFavoritas={favoritas.length}/>
             <SelectorTema tema={tema} onAlternar={alternarTema} />
           </div>
 
@@ -124,10 +114,6 @@ export default function App() {
 
         <div className="mx-auto max-w-4xl text-center motion-safe:animate-entrada">
 
-          <span className="inline-block rounded-full border border-linea bg-papel px-4 py-2 text-xs font-semibold tracking-wide text-marca dark:border-linea-noche dark:bg-cine dark:text-marca-claro">
-            DESCUBRE TU PRÓXIMA SERIE
-          </span>
-
           <h1 className="mt-7 font-display text-4xl font-bold tracking-tight text-tinta sm:text-5xl md:text-6xl dark:text-crema">
             Historias que merecen
             <span className="block italic text-marca dark:text-marca-claro">
@@ -136,22 +122,18 @@ export default function App() {
           </h1>
 
           <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-tinta-suave sm:text-lg dark:text-niebla">
-            Explora miles de series, encuentra tus favoritas
-            y descubre nuevas historias que te engancharán.
+            Explora infinidad de series, encuentra tus favoritas
+            y guárdalas para cuando las quieras ver.
           </p>
 
           <div className="mt-10">
             <Buscador onBuscar={buscar} />
           </div>
 
-          <p className="mt-5 text-sm text-tinta-suave dark:text-niebla">
-            Encuentra tu próxima serie favorita con Busca-Serie.
-          </p>
 
         </div>
       </section>
 
-      {/* CONTENIDO PRINCIPAL */}
       <main className="mx-auto max-w-7xl px-gutter py-seccion">
 
         {origen.length > 0 && (
@@ -167,15 +149,14 @@ export default function App() {
       </main>
 
 
-      {/* FOOTER */}
       <footer className="border-t border-linea px-gutter py-8 text-center dark:border-linea-noche">
         <p className="text-sm text-tinta-suave dark:text-niebla">
-          Busca-Serie · Datos proporcionados por{" "}
+          Busca-Serie · Datos proporcionados por:
           <a
             href="https://www.tvmaze.com/"
             target="_blank"
             rel="noreferrer"
-            className="rounded font-medium text-tinta underline outline-hidden focus-visible:ring-2 focus-visible:ring-tinta dark:text-crema dark:focus-visible:ring-crema"
+            className=" font-medium text-tinta underline outline-hidden dark:text-crema"
           >
             TVMaze
           </a>

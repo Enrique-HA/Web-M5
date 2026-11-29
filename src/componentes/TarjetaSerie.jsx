@@ -1,13 +1,8 @@
 
-export default function TarjetaSerie({
-  serie,
-  esFavorita,
-  onAlternarFavorita
-}) {
+export default function TarjetaSerie({serie,esFavorita,onAlternarFavorita}) {
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-tarjeta border border-linea bg-papel shadow-tarjeta transition duration-300 hover:border-marca hover:shadow-elevada motion-safe:hover:-translate-y-1 dark:border-linea-noche dark:bg-cine dark:hover:border-marca-claro">
 
-      {/* PORTADA */}
       <div className="relative h-96 overflow-hidden bg-crema dark:bg-noche">
 
         {serie.imagen ? (
@@ -23,7 +18,7 @@ export default function TarjetaSerie({
           </div>
         )}
 
-        {/* FAVORITOS */}
+     
         <button
           type="button"
           aria-pressed={esFavorita}
@@ -46,7 +41,7 @@ export default function TarjetaSerie({
 
       </div>
 
-      {/* INFORMACIÓN */}
+    
       <div className="flex-1 p-5">
 
         <div className="flex items-start justify-between gap-2">
@@ -63,7 +58,7 @@ export default function TarjetaSerie({
 
         </div>
 
-        {/* GÉNEROS */}
+       
         {serie.generos.length > 0 && (
           <div className="mt-3 flex flex-wrap gap-1.5">
 
@@ -79,7 +74,6 @@ export default function TarjetaSerie({
           </div>
         )}
 
-        {/* SINOPSIS: altura fija de 3 líneas (leading-6 × 3 = h-18) */}
         <p className="mt-3 h-18 overflow-hidden text-sm leading-6 text-tinta-suave dark:text-niebla">
           {serie.resumen || "Sin descripción disponible."}
         </p>

@@ -26,7 +26,7 @@ export default function ListaSeries({
           </p>
         </div>
 
-        <span className="shrink-0 rounded-full border border-linea bg-papel px-3 py-1.5 text-sm font-medium text-tinta-suave dark:border-linea-noche dark:bg-cine dark:text-niebla">
+        <span className="rounded-full border border-linea bg-papel px-3 py-1.5 text-sm font-medium text-tinta-suave dark:border-linea-noche dark:bg-cine dark:text-niebla">
           {series.length} {series.length === 1 ? "serie" : "series"}
         </span>
 
