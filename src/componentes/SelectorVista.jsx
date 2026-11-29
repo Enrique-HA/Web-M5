@@ -12,10 +12,10 @@ export default function SelectorVista({ vista, onCambiarVista, totalFavoritas })
           type="button"
           aria-pressed={v.id === vista}
           onClick={() => onCambiarVista(v.id)}
-          className={`h-11 rounded-full px-4 text-sm font-medium transition-colors duration-200 ${
+          className={`h-11 rounded-full px-4 text-sm font-medium transition duration-200 ${
             v.id === vista
-              ? "bg-tinta text-crema dark:bg-crema dark:text-noche"
-              : "text-tinta-suave hover:bg-papel hover:text-tinta dark:text-niebla dark:hover:bg-cine dark:hover:text-crema"
+              ? "bg-tinta text-hielo dark:bg-hielo dark:text-noche"
+              : "text-tinta-suave hover:bg-papel hover:text-tinta dark:text-niebla dark:hover:bg-marino dark:hover:text-hielo"
           }`}
         >
           {v.id === "favoritas" ? `${v.etiqueta} (${totalFavoritas})` : v.etiqueta}

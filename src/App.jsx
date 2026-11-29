@@ -89,15 +89,15 @@ export default function App() {
   return (
     <div className="min-h-screen">
 
-      <header className="border-b border-linea bg-crema/90 backdrop-blur sm:sticky sm:top-0 sm:z-10 dark:border-linea-noche dark:bg-noche/90">
-        <div className="mx-auto flex max-w-7xl flex-col gap-3 px-gutter py-4 sm:flex-row sm:items-center sm:justify-between">
+      <header className="border-b border-linea bg-hielo/90 backdrop-blur sm:sticky sm:top-0 sm:z-10 dark:border-linea-noche dark:bg-noche/90">
+        <div className="mx-auto grid max-w-7xl gap-3 sm:flex px-gutter py-4 sm:items-center sm:justify-between">
 
           <div className="flex items-center gap-3">
             <div className="flex size-10 items-center justify-center rounded-control bg-marca text-white">
               <span className="text-xl">▶</span>
             </div>
 
-            <span className="font-display text-2xl font-bold tracking-tight text-tinta dark:text-crema">
+            <span className="font-display text-2xl font-bold tracking-tight text-tinta dark:text-hielo">
               Busca-Serie
             </span>
           </div>
@@ -110,11 +110,11 @@ export default function App() {
         </div>
       </header>
 
-      <section className="bg-linear-to-b from-marca/10 to-transparent px-gutter py-14 md:py-20 dark:from-marca/30">
+      <section className="border-b border-linea bg-marca/10 px-gutter py-14 md:py-20 dark:border-linea-noche dark:bg-marino">
 
-        <div className="mx-auto max-w-4xl text-center motion-safe:animate-entrada">
+        <div className="mx-auto max-w-4xl text-center">
 
-          <h1 className="mt-7 font-display text-4xl font-bold tracking-tight text-tinta sm:text-5xl md:text-6xl dark:text-crema">
+          <h1 className="mt-7 font-display text-4xl font-bold tracking-tight text-tinta sm:text-5xl md:text-6xl dark:text-hielo">
             Historias que merecen
             <span className="block italic text-marca dark:text-marca-claro">
               ser vistas.
@@ -149,14 +149,14 @@ export default function App() {
       </main>
 
 
-      <footer className="border-t border-linea px-gutter py-8 text-center dark:border-linea-noche">
+      <footer className="border-t border-linea px-gutter py-8 text-center dark:border-linea-noche dark:bg-marino">
         <p className="text-sm text-tinta-suave dark:text-niebla">
           Busca-Serie · Datos proporcionados por:
           <a
             href="https://www.tvmaze.com/"
             target="_blank"
             rel="noreferrer"
-            className=" font-medium text-tinta underline outline-hidden dark:text-crema"
+            className="font-medium text-tinta underline outline-hidden dark:text-marca-claro"
           >
             TVMaze
           </a>

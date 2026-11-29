@@ -17,16 +17,16 @@ export default function ListaSeries({
       <div className="mb-6 flex items-center justify-between gap-4">
 
         <div>
-          <h2 className="font-display text-3xl font-bold tracking-tight text-tinta dark:text-crema">
+          <h2 className="font-display text-3xl font-bold tracking-tight text-tinta">
             Descubre series
           </h2>
 
-          <p className="mt-1 text-sm text-tinta-suave dark:text-niebla">
+          <p className="mt-1 text-sm text-tinta-suave">
             Encuentra historias que te enganchen.
           </p>
         </div>
 
-        <span className="rounded-full border border-linea bg-papel px-3 py-1.5 text-sm font-medium text-tinta-suave dark:border-linea-noche dark:bg-cine dark:text-niebla">
+        <span className="rounded-full border border-linea bg-papel px-3 py-1.5 text-sm font-medium text-tinta-suave dark:border-linea-noche dark:bg-marino dark:text-niebla">
           {series.length} {series.length === 1 ? "serie" : "series"}
         </span>
 
@@ -36,7 +36,7 @@ export default function ListaSeries({
       <ul className="grid grid-cols-1 gap-gutter sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
 
         {series.map((serie) => (
-          <li key={serie.id} className="motion-safe:animate-entrada">
+          <li key={serie.id}>
 
             <TarjetaSerie
               serie={serie}
