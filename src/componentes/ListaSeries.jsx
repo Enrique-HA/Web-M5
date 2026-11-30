@@ -17,16 +17,16 @@ export default function ListaSeries({
       <div className="mb-6 flex items-center justify-between gap-4">
 
         <div>
-          <h2 className="font-display text-3xl font-bold tracking-tight text-tinta">
+          <h2 className="font-display text-3xl font-bold tracking-tight text-texto">
             Descubre series
           </h2>
 
-          <p className="mt-1 text-sm text-tinta-suave">
+          <p className="mt-1 text-sm text-texto-suave">
             Encuentra historias que te enganchen.
           </p>
         </div>
 
-        <span className="rounded-full border border-linea bg-papel px-3 py-1.5 text-sm font-medium text-tinta-suave dark:border-linea-noche dark:bg-marino dark:text-niebla">
+        <span className="rounded-full border border-borde bg-superficie px-3 py-1.5 text-sm font-medium text-texto-suave">
           {series.length} {series.length === 1 ? "serie" : "series"}
         </span>
 
@@ -35,8 +35,12 @@ export default function ListaSeries({
   
       <ul className="grid grid-cols-1 gap-gutter sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
 
-        {series.map((serie) => (
-          <li key={serie.id}>
+        {series.map((serie, indice) => (
+          <li
+            key={serie.id}
+            className="motion-safe:animate-aparecer"
+            style={{ animationDelay: `${Math.min(indice, 8) * 60}ms` }}
+          >
 
             <TarjetaSerie
               serie={serie}

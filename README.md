@@ -7,6 +7,7 @@ Mediante un buscador puedes obtener información sobre series. Dicha informació
 
 ## Uso de IA
 A diferencia de otros proyectos, aquí gran parte del css es mío. Chatgpt me ayudó a generar una paleta de colores, y a partir de ella yo elegía qué componentes usarían esos colores. Para ahorrarme texto en algunas partes, me proporcionó los símbolos ▶,☾,☀,✦. También me dio sugerencias respecto al aspecto responsive: qué elementos de mi página deberían ser responsive y cómo deberían cambiar según cambia la pantalla. Además me ayudó a ajustar algunos tamaños (px-4,py-6...).
+Para la segunda versión, me ha generado los tokens semánticos. Entiendo el concepto y cómo funcionan, pero para ahorrar tiempo, le he pedido a chartpt que me genere tokens a partir de la paleta que tenía, que los separe en modo claro y oscuro, y finalmente que me agrege en el archivo css animaciones que usaré en el app.jsx.
 
 ## Autopsia
 1. Este proyecto está centrado en el uso de tailwind CSS, y el enunciado sugiere crear una "landing page". Empecé a desarrollar una página sobre un producto; la playstation. Luego me di cuenta de que podía reutilizar un proyecto anteror de react, y mejorar sus estilos usando Tailwind.

@@ -89,15 +89,15 @@ export default function App() {
   return (
     <div className="min-h-screen">
 
-      <header className="border-b border-linea bg-hielo/90 backdrop-blur sm:sticky sm:top-0 sm:z-10 dark:border-linea-noche dark:bg-noche/90">
-        <div className="mx-auto grid max-w-7xl gap-3 sm:flex px-gutter py-4 sm:items-center sm:justify-between">
+      <header className="border-b border-borde bg-fondo/90 backdrop-blur sm:sticky sm:top-0 sm:z-10">
+        <div className="mx-auto flex max-w-7xl flex-col gap-3 px-gutter py-4 sm:flex-row sm:items-center sm:justify-between">
 
           <div className="flex items-center gap-3">
             <div className="flex size-10 items-center justify-center rounded-control bg-marca text-white">
               <span className="text-xl">▶</span>
             </div>
 
-            <span className="font-display text-2xl font-bold tracking-tight text-tinta dark:text-hielo">
+            <span className="font-display text-2xl font-bold tracking-tight text-texto">
               Busca-Serie
             </span>
           </div>
@@ -110,26 +110,31 @@ export default function App() {
         </div>
       </header>
 
-      <section className="border-b border-linea bg-marca/10 px-gutter py-14 md:py-20 dark:border-linea-noche dark:bg-marino">
+      <section className="relative isolate overflow-hidden border-b border-borde bg-hero px-gutter py-14 md:py-24">
+
+       
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+          <div className="absolute -top-24 -left-24 size-72 rounded-full bg-marca/30 blur-3xl motion-safe:animate-flotar md:size-96" />
+          <div className="absolute -right-24 -bottom-32 size-72 rounded-full bg-marca-claro/40 blur-3xl motion-safe:animate-flotar motion-safe:delay-flotar md:size-96" />
+        </div>
 
         <div className="mx-auto max-w-4xl text-center">
 
-          <h1 className="mt-7 font-display text-4xl font-bold tracking-tight text-tinta sm:text-5xl md:text-6xl dark:text-hielo">
+          <h1 className="mt-7 font-display text-4xl font-bold tracking-tight text-texto sm:text-5xl md:text-7xl motion-safe:animate-aparecer motion-safe:animate-aparecer motion-safe:delay-120">
             Historias que merecen
-            <span className="block italic text-marca dark:text-marca-claro">
+            <span className="block italic text-acento">
               ser vistas.
             </span>
           </h1>
 
-          <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-tinta-suave sm:text-lg dark:text-niebla">
+          <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-texto-suave sm:text-lg motion-safe:animate-aparecer motion-safe:motion-safe:animate-aparecer motion-safe:delay-240">
             Explora infinidad de series, encuentra tus favoritas
             y guárdalas para cuando las quieras ver.
           </p>
 
-          <div className="mt-10">
+          <div className="mt-10 motion-safe:animate-aparecer motion-safe:delay-360">
             <Buscador onBuscar={buscar} />
           </div>
-
 
         </div>
       </section>
@@ -149,14 +154,14 @@ export default function App() {
       </main>
 
 
-      <footer className="border-t border-linea px-gutter py-8 text-center dark:border-linea-noche dark:bg-marino">
-        <p className="text-sm text-tinta-suave dark:text-niebla">
+      <footer className="border-t border-borde bg-superficie px-gutter py-8 text-center">
+        <p className="text-sm text-texto-suave">
           Busca-Serie · Datos proporcionados por:
           <a
             href="https://www.tvmaze.com/"
             target="_blank"
             rel="noreferrer"
-            className="font-medium text-tinta underline outline-hidden dark:text-marca-claro"
+            className="font-medium text-enlace underline outline-hidden focus-visible:ring-2 focus-visible:ring-texto"
           >
             TVMaze
           </a>

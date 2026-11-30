@@ -1,11 +1,8 @@
-
 @import "tailwindcss";
-
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-@theme {
-
+@theme static {
   --color-hielo: #EEF4FB;
   --color-papel: #FFFFFF;
   --color-tinta: #0F2340;
@@ -23,7 +20,14 @@
   --color-estrella: #865000;
   --color-estrella-claro: #F5CC65;
 
-  --font-display:Georgia, serif;
+  --color-error: #B91C1C;
+  --color-error-claro: #FEE2E2;
+  --color-error-fondo: #FEF2F2;
+  --color-error-linea: #FECACA;
+  --color-error-fondo-noche: #450A0A;
+  --color-error-linea-noche: #7F1D1D;
+
+  --font-display: Georgia, serif;
 
   --spacing-gutter: 1.5rem;
   --spacing-seccion: 4rem;
@@ -33,4 +37,89 @@
 
   --shadow-tarjeta: 0 1px 3px rgb(15 35 64 / 0.1);
   --shadow-elevada: 0 14px 30px rgb(10 20 36 / 0.22);
+}
+
+@theme inline {
+  --color-fondo: var(--fondo);
+  --color-superficie: var(--superficie);
+  --color-flotante: var(--flotante);
+  --color-hero: var(--hero);
+  --color-texto: var(--texto);
+  --color-texto-suave: var(--texto-suave);
+  --color-borde: var(--borde);
+  --color-borde-fuerte: var(--borde-fuerte);
+  --color-acento: var(--acento);
+  --color-enlace: var(--enlace);
+  --color-valoracion: var(--valoracion);
+
+  --color-aviso-fondo: var(--aviso-fondo);
+  --color-aviso-borde: var(--aviso-borde);
+  --color-aviso-icono-fondo: var(--aviso-icono-fondo);
+  --color-aviso-icono-texto: var(--aviso-icono-texto);
+}
+
+@layer base {
+  :root {
+    --fondo: var(--color-hielo);
+    --superficie: var(--color-papel);
+    --flotante: var(--color-papel);
+    --hero: color-mix(in oklab, var(--color-marca) 10%, transparent);
+    --texto: var(--color-tinta);
+    --texto-suave: var(--color-tinta-suave);
+    --borde: var(--color-linea);
+    --borde-fuerte: var(--color-tinta-suave);
+    --acento: var(--color-marca);
+    --enlace: var(--color-tinta);
+    --valoracion: var(--color-estrella);
+
+    --aviso-fondo: var(--color-error-fondo);
+    --aviso-borde: var(--color-error-linea);
+    --aviso-icono-fondo: var(--color-error-claro);
+    --aviso-icono-texto: var(--color-error);
+  }
+
+  .dark {
+    --fondo: var(--color-noche);
+    --superficie: var(--color-marino);
+    --flotante: var(--color-noche);
+    --hero: var(--color-marino);
+    --texto: var(--color-hielo);
+    --texto-suave: var(--color-niebla);
+    --borde: var(--color-linea-noche);
+    --borde-fuerte: var(--color-niebla);
+    --acento: var(--color-marca-claro);
+    --enlace: var(--color-marca-claro);
+    --valoracion: var(--color-estrella-claro);
+
+    --aviso-fondo: var(--color-error-fondo-noche);
+    --aviso-borde: var(--color-error-linea-noche);
+    --aviso-icono-fondo: var(--color-error-linea-noche);
+    --aviso-icono-texto: var(--color-error-claro);
+
+  }
+
+  body {
+    background-color: var(--fondo);
+    color: var(--texto);
+  }
+}
+
+@theme {
+  --animate-aparecer: aparecer 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-flotar: flotar 9s ease-in-out infinite;
+
+  --animate-delay-flotar: -4s;
+  --animate-delay-120: 120ms;
+  --animate-delay-240: 240ms;
+  --animate-delay-360: 360ms;
+
+  @keyframes aparecer {
+    from {opacity: 0;transform: translateY(1.25rem);}
+    to {opacity: 1;transform: translateY(0);}
+  }
+
+  @keyframes flotar {
+    0%, 100% {transform: translate(0, 0) scale(1);}
+    50% {transform: translate(1.5rem, -1.5rem) scale(1.08);}
+  }
 }
