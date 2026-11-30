@@ -11,9 +11,7 @@ import { useLocalStorage } from "./hooks/useLocalStorage.jsx";
 import { obtenerSeries } from "./utils/api.js";
 import { contarGeneros, filtrarPorGenero} from "./utils/series.js";
 
-function temaDelSistema() {
-  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "oscuro" : "claro";
-}
+
 
 export default function App() {
 
@@ -21,7 +19,7 @@ export default function App() {
   const [vista, setVista] = useState("busqueda");
   const [genero, setGenero] = useState(""); 
   const [favoritas, setFavoritas] = useLocalStorage("busca-serie:favoritas", []);
-  const [tema, setTema] = useLocalStorage("busca-serie:tema", temaDelSistema());
+  const [tema, setTema] = useLocalStorage("busca-serie:tema");
 
   useEffect(() => {document.documentElement.classList.toggle("dark", tema === "oscuro");}, [tema]);
 
@@ -120,14 +118,14 @@ export default function App() {
 
         <div className="mx-auto max-w-4xl text-center">
 
-          <h1 className="mt-7 font-display text-4xl font-bold tracking-tight text-texto sm:text-5xl md:text-7xl motion-safe:animate-aparecer motion-safe:animate-aparecer motion-safe:delay-120">
+          <h1 className="mt-7 font-display text-4xl font-bold tracking-tight text-texto sm:text-5xl md:text-7xl motion-safe:animate-aparecer motion-safe:delay-120">
             Historias que merecen
             <span className="block italic text-acento">
               ser vistas.
             </span>
           </h1>
 
-          <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-texto-suave sm:text-lg motion-safe:animate-aparecer motion-safe:motion-safe:animate-aparecer motion-safe:delay-240">
+          <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-texto-suave sm:text-lg motion-safe:animate-aparecer motion-safe:delay-240">
             Explora infinidad de series, encuentra tus favoritas
             y guárdalas para cuando las quieras ver.
           </p>

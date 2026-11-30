@@ -108,11 +108,6 @@
   --animate-aparecer: aparecer 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-flotar: flotar 9s ease-in-out infinite;
 
-  --animate-delay-flotar: -4s;
-  --animate-delay-120: 120ms;
-  --animate-delay-240: 240ms;
-  --animate-delay-360: 360ms;
-
   @keyframes aparecer {
     from {opacity: 0;transform: translateY(1.25rem);}
     to {opacity: 1;transform: translateY(0);}
@@ -121,5 +116,22 @@
   @keyframes flotar {
     0%, 100% {transform: translate(0, 0) scale(1);}
     50% {transform: translate(1.5rem, -1.5rem) scale(1.08);}
+  }
+}
+@layer utilities {
+  .delay-flotar {
+    animation-delay: -4s;
+  }
+
+  .delay-120 {
+    animation-delay: 120ms;
+  }
+
+  .delay-240 {
+    animation-delay: 240ms;
+  }
+
+  .delay-360 {
+    animation-delay: 360ms;
   }
 }
