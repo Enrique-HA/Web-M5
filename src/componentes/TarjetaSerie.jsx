@@ -3,7 +3,7 @@ export default function TarjetaSerie({serie,esFavorita,onAlternarFavorita}) {
   return (
     <article className="group h-full overflow-hidden rounded-tarjeta border border-borde bg-superficie shadow-tarjeta transition duration-300 hover:border-acento hover:shadow-elevada motion-safe:hover:-translate-y-1">
 
-      <div className="relative h-96 overflow-hidden bg-fondo">
+      <div className="relative aspect-[2/3] overflow-hidden bg-fondo">
 
         {serie.imagen ? (
           <img

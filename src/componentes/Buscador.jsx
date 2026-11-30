@@ -12,10 +12,11 @@ export default function Buscador({onBuscar}) {
 
   return (
     <form onSubmit={manejarEnvio} role="search" className="mx-auto w-full max-w-2xl">
-      <label className="sr-only">Nombre de la serie</label>
-      <div className="flex items-center gap-2 rounded-tarjeta border border-tinta-suave bg-papel p-2 shadow-tarjeta transition focus-within:ring-2 focus-within:ring-marca dark:border-niebla dark:bg-marino dark:focus-within:ring-marca-claro">
+      <label htmlFor="buscador-series" className="sr-only">Nombre de la serie</label>
+      <div className="flex items-center gap-2 rounded-tarjeta border border-borde bg-superficie p-2 shadow-tarjeta transition focus-within:ring-2 focus-within:ring-acento">
         <input
           type="search"
+          id="buscador-series"
           value={texto}
           onChange={(e) => setTexto(e.target.value)}
           placeholder="Breaking Bad, The Wire, Dark…"

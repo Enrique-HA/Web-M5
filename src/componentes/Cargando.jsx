@@ -10,15 +10,15 @@ export default function Cargando() {
         {[1, 2, 3, 4].map((item) => (
           <div
             key={item}
-            className="overflow-hidden rounded-tarjeta border border-linea bg-papel dark:border-linea-noche dark:bg-marino"
+            className="overflow-hidden rounded-tarjeta border border-borde bg-superficie"
           >
-            <div className="h-96 motion-safe:animate-pulse bg-linea dark:bg-linea-noche" />
+            <div className="aspect-[2/3] motion-safe:animate-pulse bg-borde" />
 
             <div className="space-y-3 p-5">
-              <div className="h-4 w-3/4 motion-safe:animate-pulse rounded bg-linea dark:bg-linea-noche" />
-              <div className="h-3 w-1/3 motion-safe:animate-pulse rounded bg-linea dark:bg-linea-noche" />
-              <div className="h-3 w-full motion-safe:animate-pulse rounded bg-linea dark:bg-linea-noche" />
-              <div className="h-3 w-2/3 motion-safe:animate-pulse rounded bg-linea dark:bg-linea-noche" />
+              <div className="h-4 w-3/4 motion-safe:animate-pulse rounded bg-borde" />
+              <div className="h-3 w-1/3 motion-safe:animate-pulse rounded bg-borde" />
+              <div className="h-3 w-full motion-safe:animate-pulse rounded bg-borde" />
+              <div className="h-3 w-2/3 motion-safe:animate-pulse rounded bg-borde" />
             </div>
           </div>
         ))}
